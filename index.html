@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>System Details</title>
+  <style>
+    body { margin: 0; font-family: sans-serif; background: #0f172a; color: #fff; text-align: center; }
+    h1 { background: #3b82f6; margin: 0; padding: 30px; }
+    .box { max-width: 500px; margin: 30px auto; background: #1e293b; border-radius: 12px; padding: 20px; text-align: left; }
+    .row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #334155; }
+    .row span { color: #94a3b8; }
+    .row b { text-align: right; word-break: break-word; }
+    .status { color: #94a3b8; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <h1>Server System Details</h1>
+  <div class="box" id="box">Loading...</div>
+  <p class="status" id="status"></p>
+
+  <script>
+    function load() {
+      fetch("/data", { cache: "no-store" })
+        .then(r => r.json())
+        .then(d => {
+          document.getElementById("box").innerHTML = Object.entries(d)
+            .map(([k, v]) => `<div class="row"><span>${k}</span><b>${v}</b></div>`)
+            .join("");
+          document.getElementById("status").textContent = "Auto-refreshing every 3 seconds";
+        })
+        .catch(() => {
+          document.getElementById("status").textContent = "Could not reach the server";
+        });
+    }
+    load();
+    setInterval(load, 3000);
+  </script>
+</body>
+</html>
