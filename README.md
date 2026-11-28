@@ -59,11 +59,11 @@ system-info-dashboard/
 - Instance type: **t3.micro** (free tier eligible)
 - Security Group: allow **SSH (22)** and **HTTP (80)**. Port 5000 stays closed.
 
-![Launching the instance](screenshots/1_creating-1-instance.png)
+![Launching the instance](screenshots/1.creating-1-instance.png)
 
 Once launched, the instance shows **Running** with **3/3 checks passed**.
 
-![Instance running](screenshots/2_created-instance.png)
+![Instance running](screenshots/2.created-instance.png)
 
 ### 2. Connect and update the server
 
