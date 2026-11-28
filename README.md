@@ -201,7 +201,4 @@ Visit `http://<EC2-PUBLIC-IP>` in the browser.
 
 ---
 
-## Author
 
-**Your Name**
-GitHub: [@your-username](https://github.com/your-username)
